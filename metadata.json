@@ -1,0 +1,8 @@
+{
+  "name": "Remix Mi Negocio",
+  "description": "Control integral de caja, inventarios, fiados, tasas de cambio y turnos con respaldo en la nube y modo sin conexión.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

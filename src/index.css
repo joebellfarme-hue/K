@@ -1,0 +1,843 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root,
+html.theme-claro {
+  --bg-canvas: #f8fafc;
+  --bg-card: #ffffff;
+  --bg-card-muted: #f1f5f9;
+  --bg-input: #ffffff;
+  --bg-selected: #eff6ff;
+  --bg-hover: #f1f5f9;
+  --border-subtle: #e2e8f0;
+  --border-input: #cbd5e1;
+  --border-selected: #2563eb;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --accent-primary: #2563eb;
+  --accent-hover: #1d4ed8;
+  --accent-text: #1d4ed8;
+  --accent-soft: rgba(37, 99, 235, 0.1);
+  --accent-ring: rgba(37, 99, 235, 0.35);
+  --header-bg: rgba(255, 255, 255, 0.94);
+  --nav-bg: rgba(255, 255, 255, 0.96);
+  --modal-bg: #ffffff;
+  --modal-header-bg: #0f172a;
+
+  /* Legacy aliases */
+  --app-bg: var(--bg-canvas);
+  --app-surface: var(--bg-card);
+  --app-surface-muted: var(--bg-card-muted);
+  --app-border: var(--border-subtle);
+  --app-text: var(--text-primary);
+  --app-text-muted: var(--text-secondary);
+  --app-accent: var(--accent-primary);
+  --app-accent-hover: var(--accent-hover);
+  --app-header-bg: var(--header-bg);
+}
+
+html.theme-oscuro {
+  color-scheme: dark;
+  --bg-canvas: #0b1120;
+  --bg-card: #111827;
+  --bg-card-muted: #1e293b;
+  --bg-input: #0f172a;
+  --bg-selected: rgba(56, 189, 248, 0.14);
+  --bg-hover: #1e293b;
+  --border-subtle: #283548;
+  --border-input: #334155;
+  --border-selected: #38bdf8;
+  --text-primary: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --accent-primary: #2563eb;
+  --accent-hover: #3b82f6;
+  --accent-text: #38bdf8;
+  --accent-soft: rgba(56, 189, 248, 0.15);
+  --accent-ring: rgba(56, 189, 248, 0.38);
+  --header-bg: rgba(15, 23, 42, 0.95);
+  --nav-bg: rgba(15, 23, 42, 0.97);
+  --modal-bg: #111827;
+  --modal-header-bg: #0f172a;
+
+  --app-bg: var(--bg-canvas);
+  --app-surface: var(--bg-card);
+  --app-surface-muted: var(--bg-card-muted);
+  --app-border: var(--border-subtle);
+  --app-text: var(--text-primary);
+  --app-text-muted: var(--text-muted);
+  --app-accent: var(--accent-primary);
+  --app-accent-hover: var(--accent-hover);
+  --app-header-bg: var(--header-bg);
+}
+
+html.theme-amanecer {
+  --bg-canvas: #fff8f1;
+  --bg-card: #ffffff;
+  --bg-card-muted: #ffedd5;
+  --bg-input: #ffffff;
+  --bg-selected: #ffedd5;
+  --bg-hover: #fed7aa;
+  --border-subtle: #fed7aa;
+  --border-input: #fdba74;
+  --border-selected: #ea580c;
+  --text-primary: #431407;
+  --text-secondary: #7c2d12;
+  --text-muted: #9a3412;
+  --accent-primary: #ea580c;
+  --accent-hover: #c2410c;
+  --accent-text: #c2410c;
+  --accent-soft: rgba(234, 88, 12, 0.12);
+  --accent-ring: rgba(234, 88, 12, 0.35);
+  --header-bg: rgba(255, 248, 241, 0.95);
+  --nav-bg: rgba(255, 248, 241, 0.97);
+  --modal-bg: #ffffff;
+  --modal-header-bg: #431407;
+
+  --app-bg: var(--bg-canvas);
+  --app-surface: var(--bg-card);
+  --app-surface-muted: var(--bg-card-muted);
+  --app-border: var(--border-subtle);
+  --app-text: var(--text-primary);
+  --app-text-muted: var(--text-muted);
+  --app-accent: var(--accent-primary);
+  --app-accent-hover: var(--accent-hover);
+  --app-header-bg: var(--header-bg);
+}
+
+html.theme-crepusculo {
+  color-scheme: dark;
+  --bg-canvas: #110f24;
+  --bg-card: #1b1838;
+  --bg-card-muted: #26214c;
+  --bg-input: #14112c;
+  --bg-selected: rgba(167, 139, 250, 0.18);
+  --bg-hover: #2d2759;
+  --border-subtle: #37306b;
+  --border-input: #4c4391;
+  --border-selected: #a78bfa;
+  --text-primary: #f5f3ff;
+  --text-secondary: #d4cffc;
+  --text-muted: #b4aee8;
+  --accent-primary: #7c3aed;
+  --accent-hover: #8b5cf6;
+  --accent-text: #c4b5fd;
+  --accent-soft: rgba(167, 139, 250, 0.17);
+  --accent-ring: rgba(167, 139, 250, 0.42);
+  --header-bg: rgba(23, 19, 50, 0.95);
+  --nav-bg: rgba(23, 19, 50, 0.97);
+  --modal-bg: #1b1838;
+  --modal-header-bg: #14112c;
+
+  --app-bg: var(--bg-canvas);
+  --app-surface: var(--bg-card);
+  --app-surface-muted: var(--bg-card-muted);
+  --app-border: var(--border-subtle);
+  --app-text: var(--text-primary);
+  --app-text-muted: var(--text-muted);
+  --app-accent: var(--accent-primary);
+  --app-accent-hover: var(--accent-hover);
+  --app-header-bg: var(--header-bg);
+}
+
+html.theme-comercio-pro {
+  --bg-canvas: #f1f5f4;
+  --bg-card: #ffffff;
+  --bg-card-muted: #e6efec;
+  --bg-input: #ffffff;
+  --bg-selected: #ecfdf5;
+  --bg-hover: #d1fae5;
+  --border-subtle: #cbd9d4;
+  --border-input: #94b8ad;
+  --border-selected: #059669;
+  --text-primary: #06281e;
+  --text-secondary: #2c4a40;
+  --text-muted: #4b655c;
+  --accent-primary: #059669;
+  --accent-hover: #047857;
+  --accent-text: #047857;
+  --accent-soft: rgba(5, 150, 105, 0.11);
+  --accent-ring: rgba(5, 150, 105, 0.35);
+  --header-bg: rgba(241, 245, 244, 0.95);
+  --nav-bg: rgba(255, 255, 255, 0.97);
+  --modal-bg: #ffffff;
+  --modal-header-bg: #06281e;
+
+  --app-bg: var(--bg-canvas);
+  --app-surface: var(--bg-card);
+  --app-surface-muted: var(--bg-card-muted);
+  --app-border: var(--border-subtle);
+  --app-text: var(--text-primary);
+  --app-text-muted: var(--text-muted);
+  --app-accent: var(--accent-primary);
+  --app-accent-hover: var(--accent-hover);
+  --app-header-bg: var(--header-bg);
+}
+
+@layer base {
+  body {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    transition: background-color 180ms ease, color 180ms ease;
+  }
+
+  h1,
+  h2,
+  .font-display {
+    font-family: 'Outfit', 'Plus Jakarta Sans', system-ui, sans-serif;
+  }
+
+  .font-mono-num {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* ============================================================================
+   Semantic Theme Primitives (All 5 Themes)
+   ============================================================================ */
+.theme-header {
+  background-color: var(--header-bg);
+  border-color: var(--border-subtle);
+}
+
+.theme-nav-bar {
+  background-color: var(--nav-bg);
+  border-color: var(--border-subtle);
+}
+
+.theme-modal {
+  background-color: var(--modal-bg);
+  border-color: var(--border-subtle);
+  color: var(--text-primary);
+}
+
+.theme-modal-header {
+  background-color: var(--modal-header-bg);
+  color: #f8fafc;
+}
+
+.theme-input {
+  background-color: var(--bg-input);
+  border-color: var(--border-input);
+  color: var(--text-primary);
+}
+
+.theme-input::placeholder {
+  color: var(--text-muted);
+}
+
+.theme-input:focus {
+  outline: none;
+  border-color: var(--border-selected);
+  box-shadow: 0 0 0 2px var(--accent-ring);
+}
+
+.theme-option-card {
+  background-color: var(--bg-card);
+  border-color: var(--border-subtle);
+  color: var(--text-primary);
+}
+
+.theme-option-card:hover {
+  border-color: var(--accent-primary);
+  background-color: var(--bg-hover);
+}
+
+.theme-option-card-active {
+  background-color: var(--bg-selected);
+  border-color: var(--border-selected);
+  color: var(--text-primary);
+  box-shadow: 0 0 0 1px var(--border-selected), 0 0 16px var(--accent-soft);
+}
+
+.theme-pill-group {
+  background-color: var(--bg-card-muted);
+  border-color: var(--border-subtle);
+}
+
+.theme-pill {
+  color: var(--text-secondary);
+}
+
+.theme-pill:hover {
+  color: var(--text-primary);
+}
+
+.theme-pill-active {
+  background-color: var(--accent-primary);
+  color: #ffffff;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.25);
+}
+
+.theme-btn-primary {
+  background-color: var(--accent-primary);
+  color: #ffffff;
+}
+
+.theme-btn-primary:hover {
+  background-color: var(--accent-hover);
+}
+
+.theme-btn-outline {
+  background-color: var(--bg-card);
+  border-color: var(--border-subtle);
+  color: var(--text-primary);
+}
+
+.theme-btn-outline:hover {
+  background-color: var(--bg-hover);
+  border-color: var(--accent-primary);
+}
+
+.theme-accent-text {
+  color: var(--accent-text);
+}
+
+/* ============================================================================
+   Theme Accent Alignment for Warm / Pro Light Themes (Amanecer & Comercio Pro)
+   ============================================================================ */
+html.theme-amanecer .border-blue-600,
+html.theme-comercio-pro .border-blue-600 {
+  border-color: var(--accent-primary);
+}
+
+html.theme-amanecer .text-blue-600,
+html.theme-amanecer .text-blue-700,
+html.theme-amanecer .text-blue-800,
+html.theme-comercio-pro .text-blue-600,
+html.theme-comercio-pro .text-blue-700,
+html.theme-comercio-pro .text-blue-800 {
+  color: var(--accent-text);
+}
+
+html.theme-amanecer .bg-blue-600,
+html.theme-comercio-pro .bg-blue-600 {
+  background-color: var(--accent-primary);
+}
+
+html.theme-amanecer .hover\:bg-blue-700:hover,
+html.theme-comercio-pro .hover\:bg-blue-700:hover {
+  background-color: var(--accent-hover);
+}
+
+html.theme-amanecer .bg-blue-50,
+html.theme-amanecer .bg-blue-50\/90,
+html.theme-amanecer .bg-blue-50\/70,
+html.theme-amanecer .bg-blue-50\/60,
+html.theme-amanecer .bg-blue-100,
+html.theme-amanecer .bg-blue-100\/80,
+html.theme-comercio-pro .bg-blue-50,
+html.theme-comercio-pro .bg-blue-50\/90,
+html.theme-comercio-pro .bg-blue-50\/70,
+html.theme-comercio-pro .bg-blue-50\/60,
+html.theme-comercio-pro .bg-blue-100,
+html.theme-comercio-pro .bg-blue-100\/80 {
+  background-color: var(--bg-selected);
+}
+
+html.theme-amanecer .border-blue-200,
+html.theme-amanecer .border-blue-300,
+html.theme-comercio-pro .border-blue-200,
+html.theme-comercio-pro .border-blue-300 {
+  border-color: var(--border-selected);
+}
+
+/* ============================================================================
+   Dark & Twilight Cohesive Surface, Border, Input & High-Contrast Text Rules
+   ============================================================================ */
+html.dark body,
+html.theme-crepusculo body {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+}
+
+html.dark .surface-card,
+html.theme-crepusculo .surface-card {
+  background-color: var(--bg-card);
+  border-color: var(--border-subtle);
+  color: var(--text-primary);
+}
+
+html.dark header.sticky,
+html.theme-crepusculo header.sticky {
+  background-color: var(--header-bg);
+  border-color: var(--border-subtle);
+}
+
+html.dark .bg-white,
+html.dark .bg-white\/95,
+html.dark .bg-white\/90,
+html.dark .bg-white\/80,
+html.dark .bg-white\/70,
+html.theme-crepusculo .bg-white,
+html.theme-crepusculo .bg-white\/95,
+html.theme-crepusculo .bg-white\/90,
+html.theme-crepusculo .bg-white\/80,
+html.theme-crepusculo .bg-white\/70 {
+  background-color: var(--bg-card);
+}
+
+html.dark .bg-slate-50,
+html.dark .bg-slate-50\/80,
+html.dark .bg-slate-50\/70,
+html.dark .bg-slate-50\/60,
+html.dark .bg-slate-50\/50,
+html.dark .bg-slate-50\/40,
+html.dark .bg-slate-100,
+html.dark .bg-slate-100\/80,
+html.dark .bg-slate-200,
+html.dark .bg-slate-200\/70,
+html.dark .bg-slate-200\/80,
+html.theme-crepusculo .bg-slate-50,
+html.theme-crepusculo .bg-slate-50\/80,
+html.theme-crepusculo .bg-slate-50\/70,
+html.theme-crepusculo .bg-slate-50\/60,
+html.theme-crepusculo .bg-slate-50\/50,
+html.theme-crepusculo .bg-slate-50\/40,
+html.theme-crepusculo .bg-slate-100,
+html.theme-crepusculo .bg-slate-100\/80,
+html.theme-crepusculo .bg-slate-200,
+html.theme-crepusculo .bg-slate-200\/70,
+html.theme-crepusculo .bg-slate-200\/80 {
+  background-color: var(--bg-card-muted);
+}
+
+html.dark .hover\:bg-white:hover,
+html.dark .hover\:bg-slate-50:hover,
+html.dark .hover\:bg-slate-100:hover,
+html.dark .hover\:bg-slate-200:hover,
+html.dark .hover\:bg-slate-200\/70:hover,
+html.dark .hover\:bg-slate-300:hover,
+html.theme-crepusculo .hover\:bg-white:hover,
+html.theme-crepusculo .hover\:bg-slate-50:hover,
+html.theme-crepusculo .hover\:bg-slate-100:hover,
+html.theme-crepusculo .hover\:bg-slate-200:hover,
+html.theme-crepusculo .hover\:bg-slate-200\/70:hover,
+html.theme-crepusculo .hover\:bg-slate-300:hover {
+  background-color: var(--bg-hover);
+}
+
+html.dark .hover\:text-slate-900:hover,
+html.dark .hover\:text-slate-800:hover,
+html.dark .hover\:text-slate-700:hover,
+html.theme-crepusculo .hover\:text-slate-900:hover,
+html.theme-crepusculo .hover\:text-slate-800:hover,
+html.theme-crepusculo .hover\:text-slate-700:hover {
+  color: var(--text-primary);
+}
+
+/* Rich dark tinted surfaces (prevent washed-out gray/pastel boxes on dark themes) */
+html.dark .bg-blue-50,
+html.dark .bg-blue-50\/90,
+html.dark .bg-blue-50\/70,
+html.dark .bg-blue-50\/60,
+html.dark .bg-blue-50\/40,
+html.dark .bg-blue-100,
+html.dark .bg-blue-100\/80,
+html.dark .bg-sky-50,
+html.dark .bg-sky-100,
+html.theme-crepusculo .bg-blue-50,
+html.theme-crepusculo .bg-blue-50\/90,
+html.theme-crepusculo .bg-blue-50\/70,
+html.theme-crepusculo .bg-blue-50\/60,
+html.theme-crepusculo .bg-blue-50\/40,
+html.theme-crepusculo .bg-blue-100,
+html.theme-crepusculo .bg-blue-100\/80,
+html.theme-crepusculo .bg-sky-50,
+html.theme-crepusculo .bg-sky-100 {
+  background-color: var(--accent-soft);
+}
+
+html.dark .hover\:bg-blue-50:hover,
+html.dark .hover\:bg-blue-50\/40:hover,
+html.dark .hover\:bg-blue-100:hover,
+html.dark .hover\:bg-blue-200:hover,
+html.theme-crepusculo .hover\:bg-blue-50:hover,
+html.theme-crepusculo .hover\:bg-blue-50\/40:hover,
+html.theme-crepusculo .hover\:bg-blue-100:hover,
+html.theme-crepusculo .hover\:bg-blue-200:hover {
+  background-color: var(--bg-selected);
+}
+
+html.dark .bg-emerald-50,
+html.dark .bg-emerald-50\/90,
+html.dark .bg-emerald-50\/70,
+html.dark .bg-emerald-50\/60,
+html.dark .bg-emerald-100,
+html.dark .bg-teal-100,
+html.theme-crepusculo .bg-emerald-50,
+html.theme-crepusculo .bg-emerald-50\/90,
+html.theme-crepusculo .bg-emerald-50\/70,
+html.theme-crepusculo .bg-emerald-50\/60,
+html.theme-crepusculo .bg-emerald-100,
+html.theme-crepusculo .bg-teal-100 {
+  background-color: rgba(16, 185, 129, 0.14);
+}
+
+html.dark .hover\:bg-emerald-50:hover,
+html.dark .hover\:bg-emerald-100:hover,
+html.theme-crepusculo .hover\:bg-emerald-50:hover,
+html.theme-crepusculo .hover\:bg-emerald-100:hover {
+  background-color: rgba(16, 185, 129, 0.22);
+}
+
+html.dark .bg-amber-50,
+html.dark .bg-amber-50\/90,
+html.dark .bg-amber-50\/70,
+html.dark .bg-amber-50\/60,
+html.dark .bg-amber-50\/40,
+html.dark .bg-amber-100,
+html.dark .bg-yellow-100,
+html.dark .bg-orange-100,
+html.theme-crepusculo .bg-amber-50,
+html.theme-crepusculo .bg-amber-50\/90,
+html.theme-crepusculo .bg-amber-50\/70,
+html.theme-crepusculo .bg-amber-50\/60,
+html.theme-crepusculo .bg-amber-50\/40,
+html.theme-crepusculo .bg-amber-100,
+html.theme-crepusculo .bg-yellow-100,
+html.theme-crepusculo .bg-orange-100 {
+  background-color: rgba(245, 158, 11, 0.15);
+}
+
+html.dark .hover\:bg-amber-100:hover,
+html.theme-crepusculo .hover\:bg-amber-100:hover {
+  background-color: rgba(245, 158, 11, 0.24);
+}
+
+html.dark .bg-indigo-50,
+html.dark .bg-indigo-50\/70,
+html.dark .bg-indigo-100,
+html.dark .bg-purple-50,
+html.dark .bg-purple-100,
+html.dark .bg-fuchsia-100,
+html.theme-crepusculo .bg-indigo-50,
+html.theme-crepusculo .bg-indigo-50\/70,
+html.theme-crepusculo .bg-indigo-100,
+html.theme-crepusculo .bg-purple-50,
+html.theme-crepusculo .bg-purple-100,
+html.theme-crepusculo .bg-fuchsia-100 {
+  background-color: rgba(139, 92, 246, 0.16);
+}
+
+html.dark .bg-red-50,
+html.dark .bg-red-50\/95,
+html.dark .bg-red-100,
+html.dark .bg-rose-50,
+html.dark .bg-rose-100,
+html.theme-crepusculo .bg-red-50,
+html.theme-crepusculo .bg-red-50\/95,
+html.theme-crepusculo .bg-red-100,
+html.theme-crepusculo .bg-rose-50,
+html.theme-crepusculo .bg-rose-100 {
+  background-color: rgba(244, 63, 94, 0.16);
+}
+
+html.dark .hover\:bg-red-50:hover,
+html.theme-crepusculo .hover\:bg-red-50:hover {
+  background-color: rgba(244, 63, 94, 0.24);
+}
+
+/* High-contrast text on dark surfaces */
+html.dark .text-slate-950,
+html.dark .text-slate-900,
+html.dark .text-slate-800,
+html.theme-crepusculo .text-slate-950,
+html.theme-crepusculo .text-slate-900,
+html.theme-crepusculo .text-slate-800 {
+  color: var(--text-primary);
+}
+
+html.dark .text-slate-700,
+html.dark .text-slate-600,
+html.dark .text-slate-500,
+html.theme-crepusculo .text-slate-700,
+html.theme-crepusculo .text-slate-600,
+html.theme-crepusculo .text-slate-500 {
+  color: var(--text-secondary);
+}
+
+html.dark .text-slate-400,
+html.theme-crepusculo .text-slate-400 {
+  color: var(--text-muted);
+}
+
+html.dark .text-blue-600,
+html.dark .text-blue-700,
+html.dark .text-blue-800,
+html.dark .text-blue-900,
+html.dark .text-blue-950,
+html.dark .text-sky-900,
+html.theme-crepusculo .text-blue-600,
+html.theme-crepusculo .text-blue-700,
+html.theme-crepusculo .text-blue-800,
+html.theme-crepusculo .text-blue-900,
+html.theme-crepusculo .text-blue-950,
+html.theme-crepusculo .text-sky-900 {
+  color: var(--accent-text);
+}
+
+html.dark .text-emerald-600,
+html.dark .text-emerald-700,
+html.dark .text-emerald-800,
+html.dark .text-emerald-900,
+html.dark .text-emerald-950,
+html.dark .text-teal-800,
+html.theme-crepusculo .text-emerald-600,
+html.theme-crepusculo .text-emerald-700,
+html.theme-crepusculo .text-emerald-800,
+html.theme-crepusculo .text-emerald-900,
+html.theme-crepusculo .text-emerald-950,
+html.theme-crepusculo .text-teal-800 {
+  color: #34d399;
+}
+
+html.dark .text-amber-600,
+html.dark .text-amber-700,
+html.dark .text-amber-800,
+html.dark .text-amber-900,
+html.dark .text-amber-950,
+html.dark .text-yellow-900,
+html.dark .text-orange-900,
+html.theme-crepusculo .text-amber-600,
+html.theme-crepusculo .text-amber-700,
+html.theme-crepusculo .text-amber-800,
+html.theme-crepusculo .text-amber-900,
+html.theme-crepusculo .text-amber-950,
+html.theme-crepusculo .text-yellow-900,
+html.theme-crepusculo .text-orange-900 {
+  color: #fbbf24;
+}
+
+html.dark .text-indigo-600,
+html.dark .text-indigo-700,
+html.dark .text-indigo-800,
+html.dark .text-purple-900,
+html.dark .text-fuchsia-800,
+html.theme-crepusculo .text-indigo-600,
+html.theme-crepusculo .text-indigo-700,
+html.theme-crepusculo .text-indigo-800,
+html.theme-crepusculo .text-purple-900,
+html.theme-crepusculo .text-fuchsia-800 {
+  color: #a78bfa;
+}
+
+html.dark .text-red-600,
+html.dark .text-red-700,
+html.dark .text-red-800,
+html.dark .text-rose-700,
+html.dark .text-rose-800,
+html.theme-crepusculo .text-red-600,
+html.theme-crepusculo .text-red-700,
+html.theme-crepusculo .text-red-800,
+html.theme-crepusculo .text-rose-700,
+html.theme-crepusculo .text-rose-800 {
+  color: #fb7185;
+}
+
+/* Harmonized dark borders & dividers */
+html.dark .border-slate-100,
+html.dark .border-slate-200,
+html.dark .border-slate-300,
+html.dark .divide-slate-100 > :not(:last-child),
+html.dark .divide-slate-200 > :not(:last-child),
+html.theme-crepusculo .border-slate-100,
+html.theme-crepusculo .border-slate-200,
+html.theme-crepusculo .border-slate-300,
+html.theme-crepusculo .divide-slate-100 > :not(:last-child),
+html.theme-crepusculo .divide-slate-200 > :not(:last-child) {
+  border-color: var(--border-subtle);
+}
+
+html.dark .border-blue-100,
+html.dark .border-blue-200,
+html.dark .border-blue-300,
+html.theme-crepusculo .border-blue-100,
+html.theme-crepusculo .border-blue-200,
+html.theme-crepusculo .border-blue-300 {
+  border-color: rgba(56, 189, 248, 0.35);
+}
+
+html.theme-crepusculo .border-blue-100,
+html.theme-crepusculo .border-blue-200,
+html.theme-crepusculo .border-blue-300 {
+  border-color: rgba(167, 139, 250, 0.4);
+}
+
+html.dark .border-emerald-200,
+html.dark .border-emerald-300,
+html.dark .border-teal-300,
+html.theme-crepusculo .border-emerald-200,
+html.theme-crepusculo .border-emerald-300,
+html.theme-crepusculo .border-teal-300 {
+  border-color: rgba(52, 211, 153, 0.35);
+}
+
+html.dark .border-amber-200,
+html.dark .border-amber-300,
+html.dark .border-yellow-300,
+html.dark .border-orange-300,
+html.theme-crepusculo .border-amber-200,
+html.theme-crepusculo .border-amber-300,
+html.theme-crepusculo .border-yellow-300,
+html.theme-crepusculo .border-orange-300 {
+  border-color: rgba(251, 191, 36, 0.38);
+}
+
+html.dark .border-indigo-100,
+html.dark .border-indigo-200,
+html.dark .border-purple-300,
+html.dark .border-fuchsia-300,
+html.theme-crepusculo .border-indigo-100,
+html.theme-crepusculo .border-indigo-200,
+html.theme-crepusculo .border-purple-300,
+html.theme-crepusculo .border-fuchsia-300 {
+  border-color: rgba(167, 139, 250, 0.38);
+}
+
+html.dark .border-sky-300,
+html.theme-crepusculo .border-sky-300 {
+  border-color: rgba(56, 189, 248, 0.38);
+}
+
+html.dark .border-red-200,
+html.dark .border-red-300,
+html.dark .border-rose-300,
+html.theme-crepusculo .border-red-200,
+html.theme-crepusculo .border-red-300,
+html.theme-crepusculo .border-rose-300 {
+  border-color: rgba(251, 113, 133, 0.38);
+}
+
+/* Unified form inputs across dark & dusk themes */
+html.dark input:not([type='checkbox']):not([type='radio']):not([type='range']):not([type='color']),
+html.dark select,
+html.dark textarea,
+html.theme-crepusculo input:not([type='checkbox']):not([type='radio']):not([type='range']):not([type='color']),
+html.theme-crepusculo select,
+html.theme-crepusculo textarea {
+  background-color: var(--bg-input);
+  border-color: var(--border-input);
+  color: var(--text-primary);
+}
+
+html.dark input::placeholder,
+html.dark textarea::placeholder,
+html.theme-crepusculo input::placeholder,
+html.theme-crepusculo textarea::placeholder {
+  color: var(--text-muted);
+}
+
+html.dark option,
+html.theme-crepusculo option {
+  background-color: var(--bg-card);
+  color: var(--text-primary);
+}
+
+/* Authentic bright paper preview for thermal tickets & fiscal invoices */
+.invoice-paper-preview {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+  border-color: #cbd5e1 !important;
+}
+
+.invoice-paper-preview .text-slate-900,
+.invoice-paper-preview .text-slate-800 {
+  color: #0f172a !important;
+}
+
+.invoice-paper-preview .text-slate-700,
+.invoice-paper-preview .text-slate-600,
+.invoice-paper-preview .text-slate-500 {
+  color: #475569 !important;
+}
+
+.invoice-paper-preview .text-blue-700 {
+  color: #1d4ed8 !important;
+}
+
+.invoice-paper-preview .text-emerald-700 {
+  color: #047857 !important;
+}
+
+.invoice-paper-preview .bg-slate-50,
+.invoice-paper-preview .bg-slate-100 {
+  background-color: #f8fafc !important;
+}
+
+.invoice-paper-preview .border-slate-200,
+.invoice-paper-preview .border-slate-300,
+.invoice-paper-preview .border-slate-800 {
+  border-color: #cbd5e1 !important;
+}
+
+html.theme-amanecer .surface-card,
+html.theme-comercio-pro .surface-card {
+  background-color: var(--bg-card);
+  border-color: var(--border-subtle);
+}
+
+@layer utilities {
+  .surface-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    box-shadow: 0 1px 2px 0 rgba(15, 23, 42, 0.04);
+  }
+
+  .street-mode .surface-card {
+    border: 1.5px solid var(--border-input);
+    box-shadow: 0 2px 6px -1px rgba(15, 23, 42, 0.07);
+  }
+
+  .street-mode .street-high-contrast-input {
+    border-width: 1.5px;
+    border-color: var(--border-input);
+  }
+
+  .privacy-blur {
+    filter: blur(7px);
+    user-select: none;
+    transition: filter 140ms ease;
+  }
+
+  .tap-feedback {
+    transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1), background-color 140ms ease, border-color 140ms ease;
+  }
+
+  .tap-feedback:active {
+    transform: scale(0.97);
+  }
+}
+
+@keyframes saleSuccessFlash {
+  0% {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
+  15% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-sale-flash {
+  animation: saleSuccessFlash 180ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tap-feedback,
+  .tap-feedback:active,
+  .animate-sale-flash {
+    transition: none !important;
+    animation: none !important;
+    transform: none !important;
+  }
+}
